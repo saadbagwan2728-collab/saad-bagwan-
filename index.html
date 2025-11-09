@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebFit - Your Fitness Partner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Page 1: Login -->
+    <div class="page" id="loginPage">
+      <h1 class="logo">WEB<span>FIT</span></h1>
+      <p class="subtitle">Your Fitness Journey Starts Here 💪</p>
+      <input type="text" id="userName" placeholder="Enter your name">
+      <input type="text" id="mobile" placeholder="Enter your mobile number">
+      <select id="gender">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+      <button onclick="goToPage('infoPage')">Next ➡️</button>
+    </div>
+
+    <!-- Page 2: Info -->
+    <div class="page" id="infoPage" style="display:none;">
+      <h2>Enter Your Details</h2>
+      <input type="number" id="age" placeholder="Enter your age">
+      <input type="number" id="height" placeholder="Height (cm)">
+      <input type="number" id="weight" placeholder="Weight (kg)">
+      <button onclick="calculatePlan()">Next ➡️</button>
+      <button class="back" onclick="goToPage('loginPage')">⬅️ Back</button>
+    </div>
+
+    <!-- Page 3: Result -->
+    <div class="page" id="resultPage" style="display:none;">
+      <h2>Your Fitness Plan 🏋️‍♂️</h2>
+      <div id="result"></div>
+      <button onclick="enableNotifications()">🔔 Enable Daily Reminder</button>
+      <button class="back" onclick="goToPage('infoPage')">⬅️ Back</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
